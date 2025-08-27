@@ -1,0 +1,13 @@
+name: yt_conv_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - streamlit
+  - ffmpeg
+  - pip
+  - pip:
+    - openai
+    - yt-dlp
+
