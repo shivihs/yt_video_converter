@@ -192,20 +192,20 @@ if st.button("📥 Pobierz film", type="primary", use_container_width=True):
                     video_path, clean_title, original_title = download_video(youtube_url)
                 
                 if video_path and clean_title:
-                    # Opcjonalnie używa OpenAI do ulepszenia nazwy
-                    if use_openai:
-                        with st.spinner("Ulepszanie nazwy pliku z OpenAI..."):
-                            enhanced_title = enhance_title_with_openai(original_title)
-                            if enhanced_title != clean_title:
-                                # Zmienia nazwę pliku
-                                old_path = video_path
-                                new_path = video_path.replace(clean_title, enhanced_title)
-                                try:
-                                    os.rename(old_path, new_path)
-                                    video_path = new_path
-                                    clean_title = enhanced_title
-                                except:
-                                    st.warning("Nie udało się zmienić nazwy pliku, używam oryginalnej")
+                    # # Opcjonalnie używa OpenAI do ulepszenia nazwy
+                    # if use_openai:
+                    #     with st.spinner("Ulepszanie nazwy pliku z OpenAI..."):
+                    #         enhanced_title = enhance_title_with_openai(original_title)
+                    #         if enhanced_title != clean_title:
+                    #             # Zmienia nazwę pliku
+                    #             old_path = video_path
+                    #             new_path = video_path.replace(clean_title, enhanced_title)
+                    #             try:
+                    #                 os.rename(old_path, new_path)
+                    #                 video_path = new_path
+                    #                 clean_title = enhanced_title
+                    #             except:
+                    #                 st.warning("Nie udało się zmienić nazwy pliku, używam oryginalnej")
                     
                     # Zapisuje plik txt z URL
                     txt_path = save_url_file(video_path, youtube_url)
